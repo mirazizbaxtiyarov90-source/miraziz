@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .yol {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(black, gray);
+            position: absolute;
+            z-index: 10;
+            border-left: 50px dashed (black, black, black, blue);
+            margin: 50px 0 0 300px;
+            transform: perspective(100px) rotateX(45deg);
+            margin-top: 500px;
+            overflow: hidden;
+        }
+        .yol >div {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            margin-left: 90px;
+        }
+
+        .ch1 {
+            
+            background-color: white;
+            animation: oq1 4s 0s infinite linear;
+        }
+
+        .ch2 {
+            
+            background-color: white;
+            animation: oq1 4s 1s infinite linear;
+        }
+
+        .ch3 {
+            
+            background-color: white;
+            animation: oq1 4s 2s infinite linear;
+        }
+
+        .ch4 {
+            background-color: white;
+            animation: oq1 4s 3s infinite linear;
+
+
+        }
+
+        @keyframes oq1 {
+            100% {
+                margin-top:400px;
+            }
+        }
+
+        .mashina {
+            width: 130px;
+            margin-top: 600px;
+            margin-left: 312px;
+            position: absolute;
+            z-index: 10;
+            margin-top: 700px;
+            transition: 1s;
+        }
+        .mashina2{
+
+            width: 120px;
+            margin-top:-100px;
+            margin-left: 200px;
+            position: absolute;
+            z-index: 10;
+            margin-top: 700px;
+            animation-name: oq1;
+            transition: 2s;
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="yol">
+        <div class="ch1"></div>
+        <div class="ch2"></div>
+        <div class="ch3"></div>
+        <div class="ch4"></div>
+    </div>
+    <img class="mashina" src="rasm.png">
+    
+    <script>
+        document.onkeydown = function (even) {
+            let kochish = 350
+            if (event.key == 'ArrowLeft') {
+                let car = document.getElementsByClassName('mashina')[0]
+                car.style.marginLeft = '150px'
+            }
+            if (event.key == "ArrowRight") {
+                let car = document.getElementsByClassName('mashina')[0]
+                car.style.marginLeft = '500px'
+            }
+            if (event.key == "ArrowDown") {
+            let car = document.getElementsByClassName('mashina')[0]
+            car.style.marginTop = '720px'
+
+        }
+        if (event.key == "ArrowUp") {
+            let car = document.getElementsByClassName('mashina')[0]
+            car.style.marginTop = '600px'
+    }
+
+        }
+
+
+    </script>
+</body>
+
+</html>

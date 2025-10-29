@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .quyosh {
+            height: 300px;
+            width: 300px;
+            background-color: red;
+            margin-left: 500px;
+            margin-top: 300px;
+            border-radius: 200px;
+            position: absolute;
+            animation-name: obsh1;
+            z-index: 4;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+        }
+
+        .quyosh2 {
+            height: 300px;
+            width: 300px;
+            background-color:red;
+            margin-left: 500px;
+            border-radius: 200px;
+            position: absolute;
+            margin-top: 300px;
+            animation-delay: 0.5S;
+            z-index: 4;
+            animation-duration: 2s;
+            animation-name:obsh2;
+        }
+
+        @keyframes obsh1 {
+            100% {
+                transform: scale(3);
+                background-color: white;
+            }
+        }
+        .quyosh3 {
+            height: 300px;
+            width: 300px;
+            background-color:red;
+            margin-left: 500px;
+            border-radius: 200px;
+            position: absolute;
+            margin-top: 300px;
+            animation-delay: 0,7s;
+            z-index: 4;
+            animation-name: obsh3;
+            animation-duration: 2s;
+        }
+        @keyframes obsh2 {
+            100% {
+                transform: scale(3);
+            
+                background-color: white;}
+            }
+            @keyframes obsh3 {
+            100% {
+                transform: scale(3);
+            
+                background-color: white;}
+            }    
+    </style>
+</head>
+
+<body>
+    <div class="quyosh"></div>
+    <div class="quyosh2"></div>
+    <div class="quyosh3"></div>
+</body>
+
+</html>

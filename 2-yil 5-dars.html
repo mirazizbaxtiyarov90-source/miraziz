@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<title>Ballni Ushlash O'yini</title>
+<style>
+  canvas {
+    background: #eee;
+    display: block;
+    margin: 20px auto;
+    border: 2px solid #333;
+  }
+</style>
+</head>
+<body>
+  <h1 style="text-align:center;">Ballni Ushlash O'yini</h1>
+  <canvas id="gameCanvas" width="480" height="320"></canvas>
+  <p style="text-align:center;">chap va ong tomonga boshqar ballni koproq yig va golib bol.</p>
+  <p style="text-align:center;"></p>
+  <p style="text-align:center;">Ball: <span id="score">0</span></p>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let ballRadius = 10;
+    let x = canvas.width / 2;
+    let y = canvas.height - 30;
+    let dx = 2;
+    let dy = -2;
+
+    let paddleHeight = 10;
+    let paddleWidth = 75;
+    let paddleX = (canvas.width - paddleWidth) / 2;
+
+    let rightPressed = false;
+    let leftPressed = false;
+
+    let score = 0;
+
+    document.addEventListener("keydown", keyDownHandler, false);
+    document.addEventListener("keyup", keyUpHandler, false);
+
+    function keyDownHandler(e) {
+      if(e.key === "Right" || e.key === "ArrowRight") {
+        rightPressed = true;
+      }
+      else if(e.key === "Left" || e.key === "ArrowLeft") {
+        leftPressed = true;
+      }
+    }
+
+    function keyUpHandler(e) {
+      if(e.key === "Right" || e.key === "ArrowRight") {
+        rightPressed = false;
+      }
+      else if(e.key === "Left" || e.key === "ArrowLeft") {
+        leftPressed = false;
+      }
+    }
+
+    function drawBall() {
+      ctx.beginPath();
+      ctx.arc(x, y, ballRadius, 0, Math.PI*2);
+      ctx.fillStyle = "#0095DD";
+      ctx.fill();
+      ctx.closePath();
+    }
+
+    function drawPaddle() {
+      ctx.beginPath();
+      ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
+      ctx.fillStyle = "#0095DD";
+      ctx.fill();
+      ctx.closePath();
+    }
+
+    function drawScore() {
+      document.getElementById('score').textContent = score;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      drawBall();
+      drawPaddle();
+      drawScore();
+
+      // To'p devorlarga tegishi
+      if(x + dx > canvas.width - ballRadius || x + dx < ballRadius) {
+        dx = -dx;
+      }
+      if(y + dy < ballRadius) {
+        dy = -dy;
+      }
+      else if(y + dy > canvas.height - ballRadius) {
+        // To'p platformaga tegadimi?
+        if(x > paddleX && x < paddleX + paddleWidth) {
+          dy = -dy;
+          score++;
+        }
+        else {
+          alert("O'yin tugadi! Ballingiz: " + score);
+          document.location.reload();
+          clearInterval(interval); // o'yinni to'xtatish
+        }
+      }
+
+      // Platformani harakatlantirish
+      if(rightPressed && paddleX < canvas.width - paddleWidth) {
+        paddleX += 7;
+      }
+      else if(leftPressed && paddleX > 0) {
+        paddleX -= 7;
+      }
+
+      x += dx;
+      y += dy;
+    }
+
+    let interval = setInterval(draw, 10);
+  </script>
+</body>
+</html>
+

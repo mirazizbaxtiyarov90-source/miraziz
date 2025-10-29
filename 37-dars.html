@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+
+    <input id="input" type="text">
+    <button onclick='generate()'> Yozish </button>
+    <button onclick="xotiraTozala()">Xotirani tozalash</button>
+
+    <table id='table'>
+
+    </table>
+
+    <script>
+        let table = document.getElementById('table')
+        let sanash = 1
+        if (localStorage.getItem('ism') != null) {
+            for (son = 1; son <= 1; son++) {
+                let tr = document.createElement('tr')
+                let td = document.createElement('td')
+                let td2 = document.createElement('td')
+
+                let ism = localStorage.getItem('ism')
+                let ismNode = document.createTextNode(ism)
+                td.appendChild(ismNode)
+
+
+                let buttonText = localStorage.getItem('button')
+                let buttonNode = document.createTextNode(buttonText)
+                button = document.createElement('button')
+                button.appendChild(buttonNode)
+                td2.appendChild(button)
+
+
+                tr.appendChild(td)
+                tr.appendChild(td2)
+
+                table.appendChild(tr)
+            }
+        }
+
+        function generate() {
+            let tr = document.createElement('tr') // teg yaratish
+            let td = document.createElement('td')
+            let td3 = document.createElement('td')
+
+            // let soz = "salom" pastdagini bu varyantda yozsak, qotib qolgan soz yozgan bo'lamiz                                 
+            let soz = document.getElementById('input').value // Bu yerda esa, inputga yozilgan so'zni joyladik
+            let sozNode = document.createTextNode(soz) // so'zdan TextNode yaratish
+            td.appendChild(sozNode)     // tayyor bo'lgan so'zni 'teg' ga qo'shish
+            localStorage.setItem('ism', soz)
+
+
+            let button = document.createElement('button')
+            sozz = document.createTextNode('OK')
+
+            //sanash qo'shgan joyimiz
+            button.setAttribute('id', sanash)
+            sanash++
+            button.
+            td3.appendChild(button)
+            localStorage.setItem('button', 'OK')
+
+            // tayyor bo'lgan td larni tr ga joylash
+            tr.appendChild(td)
+            tr.appendChild(td3)
+
+            // tayyor bo'lgan tr ni table ga joylash
+            table.appendChild(tr)
+        }
+
+        function xotiraTozala() {
+            localStorage.clear()
+        }
+    </script>
+</body>
+
+</html>

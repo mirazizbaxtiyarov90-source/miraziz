@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <style>
+        * {
+            font-size: 30pt;
+            text-align: center;
+        }
+
+        .bir {
+            background-color: grey;
+            width: 60%;
+            height: 60%;
+            padding: 5px;
+        }
+
+        .ekran {
+            height: 120px;
+            width: 100%;
+            background-color: white;
+        }
+
+        .dflex {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .dflex>div {
+            width: 160px;
+            height: 60px;
+            background-color: green;
+            margin: 10px;
+        }
+
+        input {
+            width: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bir">
+        <div id="ekran" class="ekran">
+            <input id="num1" type="number"> _ <input id="num2" type="number">
+            <h1 id="natija"></h1>
+        </div>
+        <div class="dflex">
+            <div onclick="tozalash()">Tozalash</div>
+            <div onclick="kattami()">kattami</div>
+            <div onclick="kichkinami()">kichikmi</div>
+            <div onclick="bolish()">/</div>
+            <div onclick="daraja()">**</div>
+
+            <div>7</div>
+            <div>8</div>
+            <div>9</div>
+            <div onclick="kopaytirish()">*</div>
+            <div onclick="foiz()">%</div>
+
+            <div>4</div>
+            <div>5</div>
+            <div>6</div>
+            <div onclick="minus()">-</div>
+            <div onclick="qoldiq()">qoldiq</div>
+
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div onclick="plus()">+</div>
+            <div>=</div>
+        </div>
+    </div>
+
+    <script>
+        function minus() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = numer1 - numer2
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function plus() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = Number(numer1) + Number(numer2)
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function bolish() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = numer1 / numer2
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function kopaytirish() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = numer1 * numer2
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function daraja() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = numer1 ** numer2
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function qoldiq() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = numer1 % numer2
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function foiz() {
+            numer1 = document.getElementById('num1').value
+            numer2 = document.getElementById('num2').value
+            result = (numer1 / numer2) * 100
+            document.getElementById('natija').innerHTML = result
+
+        }
+        function tozalash() {
+            numer1 = document.getElementById('num1').value = ""
+            numer2 = document.getElementById('num2').value = ""
+            document.getElementById('natija').innerHTML = ""
+
+        }
+        function kattami() {
+            if (num1 > num2) {
+                document.getElementById('natija').innerHTML = "ha"
+            }
+            else {
+                document.getElementById('natija').innerHTML = "yoq"
+            }
+
+        }
+        function kichkinami() {
+            if (num1 > num2) {
+                document.getElementById('natija').innerHTML = "ha"
+            }
+            else {
+                document.getElementById('natija').innerHTML = "yoq"
+            }
+
+        }
+    </script>
+
+
+    <!-- <h1 id="bir"></h1> <button onclick="parametrsiz()">ok</button>
+        <script>
+            function parametrsiz(){
+                matn = qiymatQaytadigan("parametrsiz funksiya ishladi")
+                parametrli(matn)
+            }
+    
+            function parametrli(soz){
+                document.getElementById('bir').innerHTML = soz
+            }
+    
+            function qiymatQaytadigan(soz){
+                soz = "salom " + soz
+                return soz
+            }
+        </script> -->
+</body>
+
+</html>

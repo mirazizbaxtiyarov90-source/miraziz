@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<title>Poyga O'yini</title>
+<style>
+  canvas {
+    background-color: #555;
+    display: block;
+    margin: 20px auto;
+    border: 2px solid #333;
+  }
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #222;
+  }
+</style>
+</head>
+<body>
+
+<h1>Mashina Poygasi</h1>
+<p>Ball: <span id="score">0</span></p>
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+
+<script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+
+  const roadLeft = 50;
+  const roadRight = canvas.width - 50;
+
+  // O'yinchi mashinasi
+  const car = {
+    width: 50,
+    height: 100,
+    x: canvas.width / 2 - 25,
+    y: canvas.height - 120,
+    speed: 6,
+    dx: 0
+  };
+
+  // Raqib mashinalar (dushmanlar) massivda
+  const enemies = [];
+  const enemyCount = 3;
+
+  for (let i = 0; i < enemyCount; i++) {
+    enemies.push({
+      width: 50,
+      height: 100,
+      x: roadLeft + Math.random() * (roadRight - roadLeft - 50),
+      y: - (i * 200 + 150),
+      speed: 4 + Math.random() * 2
+    });
+  }
+
+  let score = 0;
+  let gameOver = false;
+
+  function drawRoad() {
+    ctx.fillStyle = '#777';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 5;
+
+    // Chap va o'ng chiziqlar
+    ctx.beginPath();
+    ctx.moveTo(roadLeft, 0);
+    ctx.lineTo(roadLeft, canvas.height);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(roadRight, 0);
+    ctx.lineTo(roadRight, canvas.height);
+    ctx.stroke();
+
+    // Markaziy chiziqlar (dashed)
+    ctx.setLineDash([20, 15]);
+    ctx.beginPath();
+    ctx.moveTo(canvas.width / 2, 0);
+    ctx.lineTo(canvas.width / 2, canvas.height);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawCar() {
+    ctx.fillStyle = 'blue';
+    ctx.fillRect(car.x, car.y, car.width, car.height);
+  }
+
+  function drawEnemies() {
+    ctx.fillStyle = 'red';
+    enemies.forEach(enemy => {
+      ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+    });
+  }
+
+  function clear() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function update() {
+    if (gameOver) return;
+
+    clear();
+    drawRoad();
+
+    // O'yinchini harakatlantirish
+    car.x += car.dx;
+
+    // Chegaralarni tekshirish
+    if (car.x < roadLeft) car.x = roadLeft;
+    if (car.x > roadRight - car.width) car.x = roadRight - car.width;
+
+    // Raqib mashinalarni harakatlantirish va qayta joylashtirish
+    enemies.forEach(enemy => {
+      enemy.y += enemy.speed;
+      if (enemy.y > canvas.height) {
+        enemy.y = -enemy.height;
+        enemy.x = roadLeft + Math.random() * (roadRight - roadLeft - enemy.width);
+        score += 10;
+        scoreEl.textContent = score;
+      }
+    });
+
+    drawCar();
+    drawEnemies();
+
+    checkCollision();
+
+    requestAnimationFrame(update);
+  }
+
+  function checkCollision() {
+    const playerRect = {
+      x: car.x,
+      y: car.y,
+      width: car.width,
+      height: car.height
+    };
+
+    for (let enemy of enemies) {
+      const enemyRect = {
+        x: enemy.x,
+        y: enemy.y,
+        width: enemy.width,
+        height: enemy.height
+      };
+
+      if (rectIntersect(playerRect, enemyRect)) {
+        gameOver = true;
+        alert('O\'yin tugadi! Siz ' + score + ' ball to\'pladingiz.');
+        document.location.reload();
+      }
+    }
+  }
+
+  function rectIntersect(r1, r2) {
+    return !(r2.x > r1.x + r1.width ||
+             r2.x + r2.width < r1.x ||
+             r2.y > r1.y + r1.height ||
+             r2.y + r2.height < r1.y);
+  }
+
+  // Klaviatura boshqaruvi
+  function keyDown(e) {
+    if (e.key === 'ArrowLeft') {
+      car.dx = -car.speed;
+    } else if (e.key === 'ArrowRight') {
+      car.dx = car.speed;
+    }
+  }
+
+  function keyUp(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      car.dx = 0;
+    }
+  }
+
+  document.addEventListener('keydown', keyDown);
+  document.addEventListener('keyup', keyUp);
+
+  update();
+</script>
+
+</body>
+</html>
